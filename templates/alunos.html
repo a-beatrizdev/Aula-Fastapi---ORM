@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alunos - Gestão Escolar</title>
+    <style>
+        /* Estilização para combinar com a tela inicial rosa */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d4427d;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Estilo da Tabela */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: #ff85c0;
+            color: white;
+            padding: 12px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ffeef5;
+            color: #555;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Cores de Status */
+        .aprovado { color: #2ecc71; font-weight: bold; }
+        .reprovado { color: #e74c3c; font-weight: bold; }
+
+        /* O NOVO BOTÃO VOLTAR */
+        .btn-voltar {
+            display: inline-block;
+            text-decoration: none;
+            background-color: #d4427d;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-voltar:hover {
+            background-color: transparent;
+            color: #d4427d;
+            border-color: #d4427d;
+            transform: translateX(-5px); /* Efeito de deslize para a esquerda */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Lista de Alunos</h1>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Nota</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in alunos %}
+                    <tr>
+                        <td>{{ a.nome }}</td>
+                        <td>{{ a.nota }}</td>
+                        <td class="{% if a.nota >= 6 %}aprovado{% else %}reprovado{% endif %}">
+                            {% if a.nota >= 6 %}
+                                ✅ Aprovado
+                            {% else %}
+                                ❌ Reprovado
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="/" class="btn-voltar">← Voltar para Início</a>
+    </div>
+
+</body>
+</html>
